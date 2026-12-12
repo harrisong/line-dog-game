@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="A little co-op adventure for you and your favorite person. Two puppies, three gardens, and a picnic worth finding together.">
+  <title>Better Together — a little co-op adventure</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Better Together home"><span class="brand-icon">b<span>t</span><i>♥</i></span><span>better together<span class="brand-sub">LITTLE GAMES. LOVELY COMPANY.</span></span></a>
+    <nav aria-label="Game options">
+      <span class="local-badge"><i></i> Local co-op</span>
+      <button class="text-button" id="help-button"><span class="help-icon">?</span> How to play</button>
+      <button class="sound-button" id="sound-button" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="sound-waves" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow"><span>✳</span> A TWO-PLAYER KIND OF HAPPY</p><h1 id="page-title">Better, <em>together.</em><svg class="title-spark" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 22 9-2M21 8l1 9m11-4-6 7m8 10-8-4"/></svg></h1><p class="hero-description">Two little pups. One lovely adventure.<br class="mobile-break"> Find your way to a picnic, together.</p></div>
+      <div class="adventure-label"><span class="tiny-heart">♡</span><div>Made for your favorite person<span>1 keyboard · 2 players · a little teamwork</span></div></div>
+    </section>
+
+    <div class="game-layout">
+      <section class="game-card" aria-label="Cooperative puppy game">
+        <div class="game-toolbar"><div class="level-heading"><span class="level-number" id="level-number">01</span><div><span class="overline">YOUR LITTLE ADVENTURE</span><h2 id="level-title">The first hello</h2></div></div><div class="level-dots" aria-label="Level 1 of 3"><span class="active"></span><span></span><span></span></div><button id="restart-button" class="icon-button" aria-label="Restart this garden" title="Restart this garden">↻</button></div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="1000" height="600" tabindex="0" aria-label="Co-op garden. White puppy uses W A S D. Brown puppy uses arrow keys. Stand on flower switches to open gates, collect all hearts, then bring both puppies to the picnic.">Your browser needs canvas support to play this game.</canvas>
+          <div class="game-overlay" id="welcome-overlay"><div class="welcome-card"><span class="mini-eyebrow">A LITTLE TIME FOR THE TWO OF YOU</span><div class="welcome-pups" aria-hidden="true"><svg viewBox="0 0 180 95"><g stroke="#4d453d" stroke-width="2.5" stroke-linecap="round"><path fill="#fffdf8" d="M24 53C9 27 35 20 42 34c15-9 30-3 34 3 18-14 31 10 12 23 3 23-13 29-32 27S27 80 24 53Z"/><path fill="#bd8c64" d="M97 57c-15-26 5-38 18-24 16-8 28-6 39 4 21-8 27 16 10 27 2 18-18 24-34 22-18-1-32-10-33-29Z"/><path d="M43 55v4m22-4v4m52-4v4m25-4v4"/><path fill="#4d453d" d="m51 66 4 3 4-3Zm75 0 4 3 4-3Z"/><path fill="none" d="M55 69v4m75-4v4"/><path stroke="#eaa495" stroke-width="5" d="M35 66h4m32 0h4m35 0h4m33 0h4"/></g><path fill="#d98e77" d="M87 16c-9-9-16 5 0 14 16-9 9-23 0-14"/></svg></div><h3>Life’s sweeter with a +1.</h3><p>Pick a pup, grab your person,<br>and make a little magic together.</p><button id="start-button" class="primary-button">Let’s play <span>→</span></button><span class="no-rush">No timers. No pressure. Just us.</span></div></div>
+          <div class="game-overlay hidden" id="complete-overlay"><div class="welcome-card completion-card"><span class="completion-heart">♥</span><span class="mini-eyebrow" id="complete-eyebrow">ONE LITTLE ADVENTURE, SHARED</span><h3 id="complete-title">Look at you two!</h3><p id="complete-description">A few hearts, a little teamwork.<br>The next garden is waiting.</p><button id="next-button" class="primary-button">Next garden <span>→</span></button></div></div>
+          <span class="garden-caption" aria-hidden="true">a lovely place to get a little lost</span>
+        </div>
+        <div class="game-bottom"><span><i class="status-dot"></i><span id="game-hint" role="status" aria-live="polite">Your adventure starts with a hello.</span></span><span class="heart-counter"><span>♥</span> <strong id="heart-count">0</strong><span class="counter-total">/ <span id="heart-total">3</span></span></span></div>
+      </section>
+
+      <section class="touch-controls" aria-label="Touch movement controls"><div><span>MALTESE</span><div class="dpad" data-player="0"><button data-dir="up" aria-label="Maltese up">↑</button><button data-dir="left" aria-label="Maltese left">←</button><span>♡</span><button data-dir="right" aria-label="Maltese right">→</button><button data-dir="down" aria-label="Maltese down">↓</button></div></div><p>A little closer.<br>A little together.</p><div><span>BROWN PUP</span><div class="dpad" data-player="1"><button data-dir="up" aria-label="Brown puppy up">↑</button><button data-dir="left" aria-label="Brown puppy left">←</button><span>♡</span><button data-dir="right" aria-label="Brown puppy right">→</button><button data-dir="down" aria-label="Brown puppy down">↓</button></div></div></section>
+
+      <aside class="side-panel">
+        <section class="players-card"><p class="overline">THE DREAM TEAM</p><div class="player-row"><div class="puppy-avatar white-pup"><svg viewBox="0 0 64 64"><g stroke="#554a3e" stroke-width="1.8" stroke-linecap="round"><path fill="#fffefa" d="M14 31C2 11 22 8 26 18c12-5 21-1 23 5 13-5 17 11 5 17 0 13-12 17-23 15S13 47 14 31Z"/><path d="M25 31v3m17-3v3"/><path fill="#554a3e" d="m31 39 3 3 3-3Z"/><path d="M34 42v3"/><path stroke="#edb9aa" stroke-width="4" d="M20 40h3m21 0h3"/></g></svg></div><div><h3>Maltese <span>YOU?</span></h3><p>Small pup, big heart.</p></div></div><div class="keys" aria-label="Maltese controls: W A S D"><kbd>W</kbd><div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div><div class="team-divider"><span>+</span></div><div class="player-row"><div class="puppy-avatar brown-pup"><svg viewBox="0 0 64 64"><g stroke="#554a3e" stroke-width="1.8" stroke-linecap="round"><path fill="#bf916b" d="M14 31C2 11 22 8 26 18c12-5 21-1 23 5 13-5 17 11 5 17 0 13-12 17-23 15S13 47 14 31Z"/><path d="M25 31v3m17-3v3"/><path fill="#554a3e" d="m31 39 3 3 3-3Z"/><path d="M34 42v3"/><path stroke="#dfaa93" stroke-width="4" d="M20 40h3m21 0h3"/></g></svg></div><div><h3>Brown pup <span>YOUR +1?</span></h3><p>Always by your side.</p></div></div><div class="keys" aria-label="Brown puppy controls: arrow keys"><kbd>↑</kbd><div><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div></div></section>
+        <section class="mission-card"><span class="mission-flower">✿</span><p class="overline">A LITTLE TEAMWORK</p><h3>Good things take two.</h3><ul><li><span class="mission-icon heart">♡</span>Collect every little heart.</li><li><span class="mission-icon flower">✿</span>Hold flower switches for each other.</li><li><span class="mission-icon flag">⚑</span>Meet at the picnic blanket.</li></ul><p class="mission-note">A heart beyond a gate keeps it open.<br>Because love opens doors.</p></section>
+      </aside>
+    </div>
+
+    <div class="below-game"><span><span class="small-flower">✳</span> A tiny escape. A shared smile. A memory for two.</span><span>THREE GARDENS. ONE HAPPY ENDING.</span></div>
+  </main>
+
+  <footer><span>Made with a little love <span class="footer-heart">♥</span></span><span>An unofficial fan-inspired game · Original illustrations · Not affiliated with Moonlab Studio</span></footer>
+
+  <dialog id="help-dialog"><button class="dialog-close icon-button" id="close-help" aria-label="Close instructions">×</button><p class="eyebrow">LET’S MAKE A GOOD TEAM</p><h2>Two pups. One keyboard.</h2><p>Move Maltese with <strong>W A S D</strong> and Brown pup with the <strong>arrow keys</strong>. On a touchscreen, use the two direction pads below the garden.</p><ol><li><strong>Find all the hearts.</strong> Either pup can pick them up.</li><li><strong>Help each other through.</strong> Stand on a flower switch to open its matching gate. Your partner can cross and collect the heart marked with the same color to keep the gate open.</li><li><strong>Meet for a picnic.</strong> Once you have every heart, bring both pups onto the checkered blanket.</li></ol><p class="dialog-tip">Play side by side on one device. You can also guide both pups yourself, one at a time. Take as long as you like!</p><button id="got-it" class="primary-button">Got it, let’s go <span>♡</span></button></dialog>
+</body>
+</html>
